@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Dese Tour Operations Center — CRM"/>
+  <title>Dese Tour Operations</title>
+
+  <!--
+  ══════════════════════════════════════════════════════════════════════
+  DESE TOUR OPERATIONS CENTER — index.html
+  Sprint 16 · Production Ready Template
+
+  SETUP INSTRUCTIONS:
+  1. Replace YOUR_PROJECT_REF and YOUR_ANON_KEY below with real values.
+  2. Set USE_RESEND=true when Resend is configured (after EMAIL_SETUP.md).
+  3. For npm/Vite setup, see the "npm option" section below.
+  ══════════════════════════════════════════════════════════════════════
+  -->
+
+  <!-- ── Google Fonts (Playfair Display + DM Sans) ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0; padding: 0;
+      max-width: 100%; overflow-x: hidden;
+      font-family: 'DM Sans', -apple-system, Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    #root { max-width: 100%; overflow-x: hidden; }
+
+    /* ── Animations ────────────────────────────────────────────── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .fade { animation: fadeInUp 0.18s ease; }
+
+    /* ── Mobile-first layout utilities ────────────────────────── */
+    .m-col       { display: flex; flex-direction: column; }
+    .m-full      { width: 100% !important; max-width: 100% !important; }
+    .m-pad       { padding: 12px 16px !important; }
+
+    /* ── KPI grid ──────────────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+    }
+    @media (max-width: 360px) {
+      .kpi-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* ── Page header ───────────────────────────────────────────── */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 767px) {
+      .page-header {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+      .page-header input[type="text"],
+      .page-header input[type="search"] {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .page-header button {
+        width: 100% !important;
+        justify-content: center !important;
+      }
+    }
+
+    /* ── Dashboard panels ──────────────────────────────────────── */
+    .dash-panel-2 {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .dash-panel-rev {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .dash-panel-2, .dash-panel-rev {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+      }
+    }
+
+    /* ── Form grid ─────────────────────────────────────────────── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+    }
+
+    /* ── Table / Card toggle ───────────────────────────────────── */
+    @media (max-width: 767px) {
+      .rsp-table { display: none !important; }
+      .rsp-cards { display: block !important; }
+    }
+    @media (min-width: 768px) {
+      .rsp-table { display: table !important; }
+      .rsp-cards { display: none !important; }
+    }
+
+    /* ── Scroll hint ───────────────────────────────────────────── */
+    .scroll-x-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+    .scroll-x-wrap::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0; width: 28px;
+      background: linear-gradient(to left, rgba(255,255,255,.9), transparent);
+      pointer-events: none;
+    }
+
+    /* ── Tabs scrollable ───────────────────────────────────────── */
+    .tabs-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+
+    /* ── Modal ─────────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(13,27,62,.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-inner {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-inner-wide { max-width: 720px; }
+    @media (max-width: 600px) {
+      .modal-overlay {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      .modal-inner {
+        max-width: 100% !important;
+        max-height: 88vh !important;
+        border-radius: 16px 16px 0 0 !important;
+        padding-bottom: env(safe-area-inset-bottom, 16px);
+      }
+    }
+
+    /* ── Settings layout ───────────────────────────────────────── */
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 767px) {
+      .settings-layout { grid-template-columns: 1fr !important; gap: 0 !important; }
+    }
+
+    /* ── Side panel stacking ───────────────────────────────────── */
+    .side-panel-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .side-panel-layout { grid-template-columns: 1fr !important; }
+    }
+
+    /* ── Reports layout ────────────────────────────────────────── */
+    .reports-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr 280px;
+      gap: 16px;
+    }
+    @media (max-width: 1100px) {
+      .reports-layout { grid-template-columns: 1fr 1fr !important; }
+    }
+    @media (max-width: 700px) {
+      .reports-layout { grid-template-columns: 1fr !important; }
+    }
+
+    /* ── Detail 3-col → 1 on mobile ────────────────────────────── */
+    .detail-layout-3 {
+      display: grid;
+      grid-template-columns: 280px 1fr 260px;
+      gap: 0;
+    }
+    @media (max-width: 900px) {
+      .detail-layout-3 { grid-template-columns: 1fr !important; }
+    }
+
+    /* ── Touch targets ─────────────────────────────────────────── */
+    @media (max-width: 767px) {
+      button, a, [role="button"] { min-height: 44px; }
+    }
+
+    /* ── Safe area ─────────────────────────────────────────────── */
+    .safe-bottom {
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+    @supports (padding: max(0px)) {
+      .main-content-mobile {
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+      }
+    }
+
+    /* ── Prevent overflow on all cards ────────────────────────── */
+    @media (max-width: 767px) {
+      [class*="card"], [class*="Card"] {
+        max-width: 100%;
+        overflow: hidden;
+      }
+      input, select, textarea {
+        max-width: 100%;
+      }
+    }
+
+    /* ── Sidebar overlay on mobile ─────────────────────────────── */
+    @media (max-width: 767px) {
+      .sidebar-overlay {
+        position: fixed; inset: 0; z-index: 200;
+        background: rgba(0,0,0,0.4);
+      }
+    }
+
+    /* ── Messages mobile ───────────────────────────────────────── */
+    .messages-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      height: calc(100vh - 80px);
+      overflow: hidden;
+    }
+    @media (max-width: 767px) {
+      .messages-layout { grid-template-columns: 1fr !important; }
+    }
+  </style>
+
+  <style>
+    /* Responsive table — hidden on mobile, shown on desktop */
+    .rsp-table { width: 100%; border-collapse: collapse; }
+    @media (max-width: 767px) {
+      .rsp-table { display: none !important; }
+      .rsp-cards  { display: block !important; }
+    }
+    @media (min-width: 768px) {
+      .rsp-table  { display: table !important; }
+      .rsp-cards  { display: none !important; }
+    }
+    /* Mobile page header — stack vertically */
+    @media (max-width: 767px) {
+      .page-header { flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
+      .page-header-actions { width: 100%; justify-content: space-between; }
+    }
+    /* Modal responsive */
+    @media (max-width: 767px) {
+      .modal-inner { max-width: 100% !important; max-height: 95vh !important; margin: 0 !important; border-radius: 12px 12px 0 0 !important; }
+    }
+    /* Animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade { animation: fadeInUp 0.18s ease; }
+  </style>
+
+  <script>
+    // Version-based cache invalidation — no manual cache clear needed
+    var APP_V = '4be35e0c';
+    try {
+      var stored = localStorage.getItem('dese_v');
+      if (stored && stored !== APP_V) {
+        // New version detected — clear only site-specific cache
+        localStorage.removeItem('dese_v');
+        sessionStorage.clear();
+        if ('caches' in window) {
+          caches.keys().then(function(names) {
+            names.forEach(function(n) { caches.delete(n); });
+          });
+        }
+        // Reload with cache bypass
+        window.location.href = window.location.href.split('?')[0] + '?_cb=' + APP_V + window.location.hash;
+        throw 'reloading';
+      }
+      localStorage.setItem('dese_v', APP_V);
+    } catch(e) { if (e !== 'reloading') console.warn(e); }
+    // Unregister service workers
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        regs.forEach(function(r) { r.unregister(); });
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Boot loading screen -->
+  <div id="boot-screen">
+    <div class="boot-spinner"></div>
+    <div class="boot-text">Dese Tour Operations Center yükleniyor…</div>
+  </div>
+
+  <!-- React root -->
+  <div id="root"></div>
+
+  <!--
+  ══════════════════════════════════════════════════════════════════════
+  CONFIGURATION — window.__DESE_CONFIG
+  ══════════════════════════════════════════════════════════════════════
+  Replace placeholder values before deploying.
+  This block is the ONLY place secrets are configured for the CDN build.
+  For a Vite build, use .env.local instead (see npm option below).
+
+  NEVER commit real keys to version control.
+  ══════════════════════════════════════════════════════════════════════
+  -->
+  <script>
+    // Catch any JS errors and show them instead of blank screen
+    window.onerror = function(msg, src, line, col, err) {
+      var boot = document.getElementById('boot-screen');
+      if (boot) {
+        boot.innerHTML = '<div style="padding:40px;color:#fff;font-family:monospace;font-size:13px;max-width:800px;margin:0 auto">' +
+          '<div style="color:#C9A84C;font-size:16px;margin-bottom:16px">Dese Tour — Yükleme Hatası</div>' +
+          '<div style="color:#f87171;margin-bottom:8px">' + msg + '</div>' +
+          '<div style="color:rgba(255,255,255,0.5);font-size:11px">' + src + ' L' + line + ':' + col + '</div>' +
+          '<div style="margin-top:24px;color:rgba(255,255,255,0.4);font-size:11px">Konsolu açın (F12) daha fazla bilgi için</div>' +
+          '</div>';
+      }
+      return false;
+    };
+    window.addEventListener('unhandledrejection', function(e) {
+      window.onerror(e.reason && e.reason.message || String(e.reason), 'promise', 0, 0, e.reason);
+    });
+  </script>
+  <script>
+    window.__DESE_CONFIG = {
+      // ── Supabase ─────────────────────────────────────────────────────
+      VITE_SUPABASE_URL:      "https://xylgdkrkgfcbyhecrjlg.supabase.co",
+      VITE_SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5bGdka3JrZ2ZjYnloZWNyamxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5MDczNjQsImV4cCI6MjA5NjQ4MzM2NH0.WVivTNDdmr2e1b-_q1DZl-sUjGbu2D812G4j7NLKkgM",
+
+      // ── Email (frontend-safe settings only) ──────────────────────────
+      // RESEND_API_KEY goes in Vercel env vars only — never here.
+      USE_RESEND:             "false",
+      EMAIL_ENDPOINT:         "/api/send-email",
+      FROM_EMAIL:             "hello@desetour.com",
+      FROM_NAME:              "Dese Tour",
+    };
+  </script>
+
+  <!--
+  ══════════════════════════════════════════════════════════════════════
+  DEPENDENCIES — CDN scripts (order matters)
+  ══════════════════════════════════════════════════════════════════════
+  -->
+
+  <!-- 1. Supabase JS — REQUIRED for live database connection -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script>
+    // Expose supabase under the name getSB() expects
+    if (window.supabase) {
+      window.__supabase = window.supabase;
+    }
+  </script>
+
+  <!-- 2. React 18 -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+
+
+  <!-- App (pre-transpiled JSX — no Babel needed in browser) -->
+  <script src="app.js?v=4be35e0c"></script>
+
+  <!-- Hide boot screen once React renders -->
+  <script>
+    (function() {
+      var maxWait = 5000; // 5s timeout
+      var started = Date.now();
+      function checkReady() {
+        var root = document.getElementById('root');
+        var boot = document.getElementById('boot-screen');
+        if (root && root.children.length > 0) {
+          boot && boot.classList.add('hidden');
+          setTimeout(function(){ boot && (boot.style.display = 'none'); }, 500);
+        } else if (Date.now() - started < maxWait) {
+          setTimeout(checkReady, 100);
+        } else {
+          // Timeout — hide anyway
+          boot && boot.classList.add('hidden');
+        }
+      }
+      setTimeout(checkReady, 200);
+    })();
+  </script>
+
+  <!--
+  ══════════════════════════════════════════════════════════════════════
+  npm / Vite OPTION (alternative to CDN)
+  ══════════════════════════════════════════════════════════════════════
+  If you use Vite instead of CDN scripts:
+
+  1. package.json (minimum):
+     {
+       "dependencies": {
+         "@supabase/supabase-js": "^2.0.0",
+         "react": "^18.0.0",
+         "react-dom": "^18.0.0",
+         "resend": "^3.0.0"
+       },
+       "devDependencies": {
+         "@vitejs/plugin-react": "^4.0.0",
+         "vite": "^5.0.0"
+       }
+     }
+
+  2. .env.local (never commit):
+     VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+     VITE_SUPABASE_ANON_KEY=YOUR_ANON_KEY
+
+  3. vite.config.js:
+     import { defineConfig } from 'vite';
+     import react from '@vitejs/plugin-react';
+     export default defineConfig({ plugins: [react()] });
+
+  4. Build: npm run build → serves from dist/
+     Then remove the <script> tag above
+     and use standard ESM imports in DeseTourDashboard.jsx instead.
+  ══════════════════════════════════════════════════════════════════════
+  -->
+
+</body>
+</html>
